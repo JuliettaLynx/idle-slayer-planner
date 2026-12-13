@@ -1,6 +1,7 @@
 import { Routes, Route, Link, useLocation } from 'react-router-dom';
 import SkillTreePage from './pages/SkillTreePage';
 import QuestsPage from './pages/QuestsPage';
+import CalculatorsPage from './pages/CalculatorsPage';
 
 export default function App() {
   const location = useLocation();
@@ -8,13 +9,16 @@ export default function App() {
   return (
     <>
       <header>
-        <h1>⚔️ Idle Slayer <span>— Планировщик</span></h1>
+        <h1>Idle Slayer <span>— Планировщик</span></h1>
         <nav className="main-nav">
           <Link to="/" className={location.pathname === '/' ? 'active' : ''}>
-            🌳 Древо навыков
+            Древо навыков
           </Link>
           <Link to="/quests" className={location.pathname === '/quests' ? 'active' : ''}>
-            📜 Квесты
+            Квесты
+          </Link>
+          <Link to="/calculators" className={location.pathname === '/calculators' ? 'active' : ''}>
+            Калькуляторы
           </Link>
         </nav>
       </header>
@@ -22,6 +26,7 @@ export default function App() {
       <Routes>
         <Route path="/" element={<SkillTreePage />} />
         <Route path="/quests" element={<QuestsPage />} />
+        <Route path="/calculators" element={<CalculatorsPage />} />
       </Routes>
     </>
   );
