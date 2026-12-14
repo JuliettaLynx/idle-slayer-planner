@@ -1245,3 +1245,513 @@ button.active { background: var(--blue); color: #061225; }
 .calc-eta-actual .eta-value {
   color: var(--green);
 }
+
+
+/* === Страница крафтов === */
+.crafts-page {
+  flex: 1;
+  overflow-y: auto;
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+/* Панель фильтров */
+.crafts-filters {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 16px;
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  flex-wrap: wrap;
+}
+
+.filter-group {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.filter-group label {
+  font-size: 13px;
+  color: var(--text-dim);
+  font-weight: 500;
+}
+
+.filter-group select,
+.filter-group input {
+  padding: 6px 10px;
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  color: var(--text);
+  font-size: 13px;
+}
+
+.filter-group select:focus,
+.filter-group input:focus {
+  outline: none;
+  border-color: var(--blue);
+}
+
+.filter-search input {
+  width: 200px;
+}
+
+.filter-stats {
+  margin-left: auto;
+  font-size: 13px;
+  color: var(--text-dim);
+}
+
+.filter-stats strong {
+  color: var(--yellow);
+}
+
+/* Layout */
+.crafts-layout {
+  display: grid;
+  grid-template-columns: 1fr 320px;
+  gap: 16px;
+  flex: 1;
+  min-height: 0;
+}
+
+@media (max-width: 1000px) {
+  .crafts-layout {
+    grid-template-columns: 1fr;
+  }
+}
+
+.crafts-list h2 {
+  margin: 0 0 12px 0;
+  font-size: 18px;
+  color: var(--text);
+}
+
+.crafts-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+  gap: 12px;
+}
+
+/* Карточка крафта */
+.craft-card {
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  transition: all 0.15s;
+}
+
+.craft-card:hover {
+  border-color: #3a4260;
+  background: #1e2340;
+}
+
+.craft-card.completed {
+  opacity: 0.55;
+  border-color: var(--green);
+  background: rgba(46, 204, 113, 0.05);
+}
+
+.craft-card.in-todo {
+  border-color: var(--blue);
+  background: rgba(74, 158, 255, 0.05);
+  box-shadow: 0 0 0 1px var(--blue);
+}
+
+.craft-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 10px;
+}
+
+.craft-name {
+  font-weight: 600;
+  color: var(--text);
+  font-size: 15px;
+}
+
+.craft-name-en {
+  font-size: 11px;
+  color: var(--text-dim);
+  font-style: italic;
+  margin-top: 2px;
+}
+
+.craft-card.completed .craft-name {
+  text-decoration: line-through;
+  color: var(--text-dim);
+}
+
+.craft-cost {
+  font-size: 12px;
+  color: var(--yellow);
+  font-family: 'Consolas', monospace;
+  font-weight: 600;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+/* Материалы */
+.craft-materials {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+}
+
+.craft-material-chip {
+  padding: 3px 8px;
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  font-size: 11px;
+  color: var(--text-dim);
+}
+
+.craft-material-chip.highlighted {
+  background: rgba(241, 196, 15, 0.15);
+  border-color: var(--yellow);
+  color: var(--yellow);
+  font-weight: 600;
+}
+
+.craft-bonus {
+  font-size: 12px;
+  color: var(--text-dim);
+  line-height: 1.4;
+  padding: 8px;
+  background: var(--bg);
+  border-radius: 6px;
+  border-left: 3px solid var(--blue);
+}
+
+/* Кнопки действий */
+.craft-actions {
+  display: flex;
+  gap: 6px;
+}
+
+.craft-actions button {
+  flex: 1;
+  padding: 6px 10px;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 12px;
+  font-weight: 600;
+  transition: all 0.15s;
+}
+
+.btn-todo {
+  background: var(--bg);
+  border: 1px solid var(--blue);
+  color: var(--blue);
+}
+.btn-todo:hover {
+  background: rgba(74, 158, 255, 0.1);
+}
+.btn-todo.active {
+  background: var(--blue);
+  color: #061225;
+}
+
+.btn-completed {
+  background: var(--bg);
+  border: 1px solid var(--green);
+  color: var(--green);
+}
+.btn-completed:hover {
+  background: rgba(46, 204, 113, 0.1);
+}
+.btn-completed.active {
+  background: var(--green);
+  color: #061225;
+}
+
+/* === Todo-лист (правая панель) === */
+.crafts-todo {
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  height: fit-content;
+  position: sticky;
+  top: 20px;
+  max-height: calc(100vh - 120px);
+  overflow-y: auto;
+}
+
+.todo-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.todo-header h2 {
+  margin: 0;
+  font-size: 16px;
+  color: var(--text);
+}
+
+.btn-clear-todo {
+  padding: 4px 10px;
+  background: #3a1f25;
+  border: 1px solid #a83248;
+  color: #ff6b7a;
+  border-radius: 5px;
+  cursor: pointer;
+  font-size: 11px;
+  font-weight: 600;
+}
+.btn-clear-todo:hover {
+  background: #4a2530;
+}
+
+.todo-materials {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 10px;
+  background: var(--bg);
+  border-radius: 6px;
+  border: 1px solid var(--border);
+}
+
+.todo-material-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 4px 0;
+  border-bottom: 1px solid rgba(47, 56, 85, 0.5);
+}
+
+.todo-material-row:last-child {
+  border-bottom: none;
+}
+
+.todo-material-name {
+  font-size: 13px;
+  color: var(--text);
+}
+
+.todo-material-amount {
+  font-size: 13px;
+  color: var(--yellow);
+  font-family: 'Consolas', monospace;
+  font-weight: 600;
+}
+
+.todo-crafts-list {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.todo-crafts-list h4 {
+  margin: 0;
+  font-size: 12px;
+  color: var(--text-dim);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.todo-craft-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 6px 10px;
+  background: rgba(74, 158, 255, 0.08);
+  border: 1px solid rgba(74, 158, 255, 0.3);
+  border-radius: 5px;
+  font-size: 12px;
+  color: var(--text);
+}
+
+.btn-remove-todo {
+  padding: 2px 8px;
+  background: transparent;
+  border: 1px solid #a83248;
+  color: #ff6b7a;
+  border-radius: 4px;
+  cursor: pointer;
+  font-size: 14px;
+  font-weight: bold;
+  line-height: 1;
+}
+.btn-remove-todo:hover {
+  background: #3a1f25;
+}
+
+.empty-hint-small {
+  padding: 20px;
+  text-align: center;
+  color: var(--text-dim);
+  font-size: 12px;
+  font-style: italic;
+}
+
+
+/* === Панель "Мои материалы" === */
+.my-materials-section {
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+.my-materials-header {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 14px;
+  cursor: pointer;
+  user-select: none;
+  transition: background 0.15s;
+}
+
+.my-materials-header:hover {
+  background: #232944;
+}
+
+.my-materials-header strong {
+  color: var(--text);
+  font-size: 14px;
+}
+
+.materials-arrow {
+  color: var(--text-dim);
+  font-size: 10px;
+  width: 12px;
+}
+
+.materials-count {
+  margin-left: auto;
+  font-size: 12px;
+  color: var(--text-dim);
+  background: var(--bg);
+  padding: 2px 8px;
+  border-radius: 10px;
+}
+
+.btn-clear-materials {
+  padding: 4px 10px;
+  background: #3a1f25;
+  border: 1px solid #a83248;
+  color: #ff6b7a;
+  border-radius: 5px;
+  cursor: pointer;
+  font-size: 11px;
+  font-weight: 600;
+}
+.btn-clear-materials:hover {
+  background: #4a2530;
+}
+
+.my-materials-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+  gap: 8px;
+  padding: 12px 14px;
+  border-top: 1px solid var(--border);
+  background: #1e2339;
+}
+
+.material-input-wrapper {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.material-label {
+  font-size: 11px;
+  color: var(--text-dim);
+  font-weight: 500;
+}
+
+.material-input-wrapper input {
+  padding: 5px 8px;
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 5px;
+  color: var(--text);
+  font-size: 12px;
+  font-family: 'Consolas', monospace;
+  font-weight: 600;
+  text-align: right;
+}
+
+.material-input-wrapper input:focus {
+  outline: none;
+  border-color: var(--yellow);
+}
+
+/* === Чипы материалов === */
+.craft-material-chip.sufficient {
+  background: rgba(46, 204, 113, 0.15);
+  border-color: var(--green);
+  color: var(--green);
+  font-weight: 600;
+}
+
+.craft-material-chip.insufficient {
+  background: rgba(231, 76, 60, 0.08);
+  border-color: rgba(231, 76, 60, 0.5);
+  color: #ff8a7a;
+}
+
+.craft-material-chip.highlighted {
+  background: rgba(241, 196, 15, 0.15);
+  border-color: var(--yellow);
+  color: var(--yellow);
+  font-weight: 600;
+}
+
+/* === Карточка крафта, если хватает всех материалов === */
+.craft-card.craftable {
+  border-color: var(--green);
+  background: rgba(46, 204, 113, 0.04);
+}
+
+.craftable-badge {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  font-size: 16px;
+  background: var(--green);
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 2px 6px rgba(46, 204, 113, 0.4);
+  z-index: 2;
+}
+
+.craft-card {
+  position: relative;
+}
+
+/* === Todo-лист: подсветка строк материалов === */
+.todo-material-row.enough .todo-material-amount {
+  color: var(--green);
+}
+
+.todo-material-row.not-enough .todo-material-amount {
+  color: #ff8a7a;
+}
+
+.todo-material-row .have-amount {
+  font-weight: 700;
+}

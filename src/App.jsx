@@ -2,6 +2,7 @@ import { Routes, Route, Link, useLocation } from 'react-router-dom';
 import SkillTreePage from './pages/SkillTreePage';
 import QuestsPage from './pages/QuestsPage';
 import CalculatorsPage from './pages/CalculatorsPage';
+import CraftsPage from './pages/CraftsPage';
 
 export default function App() {
   const location = useLocation();
@@ -20,6 +21,9 @@ export default function App() {
           <Link to="/calculators" className={location.pathname === '/calculators' ? 'active' : ''}>
             Калькуляторы
           </Link>
+          <Link to="/crafts" className={location.pathname === '/crafts' ? 'active' : ''}>
+            Крафты
+          </Link>
         </nav>
       </header>
 
@@ -27,6 +31,7 @@ export default function App() {
         <Route path="/" element={<SkillTreePage />} />
         <Route path="/quests" element={<QuestsPage />} />
         <Route path="/calculators" element={<CalculatorsPage />} />
+        <Route path="/crafts" element={<CraftsPage />} />
       </Routes>
     </>
   );
